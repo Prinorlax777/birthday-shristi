@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Shristi ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Celebratory floating hearts & sparkles canvas (used on scratch reveal & transitions) -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Discreet Floating Music Controller (stays synced with Vinyl Player) -->
+  <aside id="mini-player" class="mini-player" aria-label="Background music controls">
+    <button id="mini-play-btn" class="mini-btn mini-btn--primary" type="button" aria-label="Play or pause music">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      </svg>
+    </button>
+
+    <div class="mini-meta">
+      <span class="mini-title">Timi Nai Hau — Sabin Rai</span>
+      <span id="mini-status" class="mini-status">Ready to play</span>
+    </div>
+
+    <div id="mini-eq" class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <button id="mini-mute-btn" class="mini-btn" type="button" aria-label="Mute or unmute music" title="Mute / Unmute">
+      <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <label class="mini-load" title="Choose a different audio file">
+      <span>MP3</span>
+      <input id="mp3-input" type="file" accept="audio/*,.mp3" hidden />
+    </label>
+  </aside>
+
+  <audio id="bg-audio" src="./Timi Nai Hau Sabin Rai Official Video.mp3" preload="auto" autoplay loop></audio>
+
+  <main id="stage-root" class="stage-root">
+    <!-- =======================================================
+         SCENE 1: SEALED ENVELOPE OPENING (00:00 in video)
+         ======================================================= -->
+    <section id="scene-envelope" class="scene scene--cream is-active" aria-label="Birthday envelope">
+      <div class="doodle doodle--gift" aria-hidden="true">
+        <!-- Ribbon Gift Box SVG -->
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="48" width="80" height="54" rx="4"></rect>
+          <rect x="14" y="34" width="92" height="16" rx="4"></rect>
+          <line x1="60" y1="34" x2="60" y2="102"></line>
+          <path d="M60 34 C46 14, 24 20, 32 34 C38 40, 52 36, 60 34 Z"></path>
+          <path d="M60 34 C74 14, 96 20, 88 34 C82 40, 68 36, 60 34 Z"></path>
+          <path d="M96 18 L100 10 M106 24 L114 20 M16 20 L10 14"></path>
+        </svg>
+      </div>
+
+      <div class="doodle doodle--balloons" aria-hidden="true">
+        <!-- Balloons SVG -->
+        <svg viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="42" cy="46" rx="22" ry="27"></ellipse>
+          <ellipse cx="78" cy="36" rx="20" ry="25"></ellipse>
+          <ellipse cx="64" cy="68" rx="18" ry="22"></ellipse>
+          <path d="M42 73 Q36 98 46 126"></path>
+          <path d="M78 61 Q86 92 72 128"></path>
+          <path d="M64 90 Q58 110 64 134"></path>
+        </svg>
+      </div>
+
+      <div class="scene-center">
+        <h1 class="script-heading script-heading--red">Happy Birthday!</h1>
+
+        <button id="open-seal-btn" class="hero-envelope-btn" type="button" aria-label="Click the wax seal to open your birthday surprise">
+          <div class="hero-envelope">
+            <div class="hero-envelope-back"></div>
+            <div class="hero-envelope-flap"></div>
+            <div class="gold-seal" aria-hidden="true">
+              <span class="gold-seal-ring">S</span>
+            </div>
+          </div>
+          <span class="envelope-hint">Click the seal to open</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCENE 2: FULL-BLEED PHOTO COVER (00:02 in video)
+         ======================================================= -->
+    <section id="scene-hero" class="scene scene--hero" aria-label="Birthday cover">
+      <div class="hero-backdrop">
+        <img src="./photos/photo-5.jpg" alt="Us together" />
+        <div class="hero-tint"></div>
+      </div>
+
+      <div class="doodle doodle--gift doodle--white" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="48" width="80" height="54" rx="4"></rect>
+          <rect x="14" y="34" width="92" height="16" rx="4"></rect>
+          <line x1="60" y1="34" x2="60" y2="102"></line>
+          <path d="M60 34 C46 14, 24 20, 32 34 C38 40, 52 36, 60 34 Z"></path>
+          <path d="M60 34 C74 14, 96 20, 88 34 C82 40, 68 36, 60 34 Z"></path>
+        </svg>
+      </div>
+
+      <div class="doodle doodle--balloons doodle--white" aria-hidden="true">
+        <svg viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="42" cy="46" rx="22" ry="27"></ellipse>
+          <ellipse cx="78" cy="36" rx="20" ry="25"></ellipse>
+          <ellipse cx="64" cy="68" rx="18" ry="22"></ellipse>
+          <path d="M42 73 Q36 98 46 126"></path>
+          <path d="M78 61 Q86 92 72 128"></path>
+          <path d="M64 90 Q58 110 64 134"></path>
+        </svg>
+      </div>
+
+      <div id="hero-click-area" class="hero-overlay-content" role="button" tabindex="0" aria-label="Continue to your gifts">
+        <span class="hero-since-pill">Forever You</span>
+        <h2 class="script-heading script-heading--white script-heading--xl">Happy Birthday, Shristi!</h2>
+        <p class="hero-sub">I hope this little gift makes you happy ♥</p>
+        <span class="continue-pill">Click anywhere to continue</span>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCENE 3: "THESE ARE FOR YOU" GIFT HUB (00:04 in video)
+         ======================================================= -->
+    <section id="scene-hub" class="scene scene--crimson" aria-label="Birthday gifts menu">
+      <div class="hub-container">
+        <h2 class="script-heading script-heading--white">These are for you</h2>
+        <p class="hub-subtitle">Pick any gift to unwrap it</p>
+
+        <div class="gift-grid">
+          <!-- 1. Message -->
+          <button class="gift-item" type="button" data-goto="scene-message">
+            <div class="gift-icon-wrap">
+              <svg viewBox="0 0 160 112" class="gift-svg" aria-hidden="true">
+                <rect x="6" y="8" width="148" height="96" rx="8" fill="#fdf8f5" stroke="#edd8d2" stroke-width="2"/>
+                <path d="M8 10 L80 62 L152 10" fill="#f7ece8" stroke="#e4c9c3" stroke-width="2"/>
+                <path d="M8 102 L60 56 M152 102 L100 56" stroke="#e8d2cc" stroke-width="1.8"/>
+                <circle cx="80" cy="60" r="14" fill="#c61c24"/>
+                <circle cx="80" cy="60" r="9.5" fill="none" stroke="#f7b7ba" stroke-width="1.2" opacity="0.7"/>
+              </svg>
+            </div>
+            <span class="gift-label">Message</span>
+          </button>
+
+          <!-- 2. Flower -->
+          <button class="gift-item" type="button" data-goto="scene-flower">
+            <div class="gift-icon-wrap">
+              <svg viewBox="0 0 140 140" class="gift-svg" aria-hidden="true">
+                <!-- Greenery -->
+                <ellipse cx="44" cy="48" rx="12" ry="24" transform="rotate(-32 44 48)" fill="#2d6a4f"/>
+                <ellipse cx="96" cy="48" rx="12" ry="24" transform="rotate(32 96 48)" fill="#2d6a4f"/>
+                <ellipse cx="70" cy="36" rx="14" ry="26" fill="#40916c"/>
+                <!-- Blooms -->
+                <circle cx="52" cy="44" r="16" fill="#e63946"/>
+                <circle cx="88" cy="46" r="15" fill="#ff758f"/>
+                <circle cx="70" cy="32" r="17" fill="#d90429"/>
+                <circle cx="62" cy="54" r="14" fill="#ffb3c1"/>
+                <circle cx="82" cy="58" r="13" fill="#e63946"/>
+                <circle cx="70" cy="32" r="5" fill="#ffd166"/>
+                <circle cx="52" cy="44" r="4" fill="#ffb3c1"/>
+                <circle cx="88" cy="46" r="4" fill="#ffe5ec"/>
+                <!-- Polka dot cone wrap -->
+                <polygon points="34,62 106,62 70,130" fill="#fff7f5" stroke="#f2d5da" stroke-width="2"/>
+                <circle cx="56" cy="76" r="3" fill="#e63946"/>
+                <circle cx="82" cy="74" r="3" fill="#e63946"/>
+                <circle cx="68" cy="92" r="3" fill="#e63946"/>
+                <circle cx="72" cy="110" r="2.8" fill="#e63946"/>
+                <!-- Ribbon bow -->
+                <rect x="60" y="96" width="20" height="7" rx="3" fill="#e63946"/>
+                <path d="M70 100 C56 90, 52 108, 66 104 Z" fill="#c1121f"/>
+                <path d="M70 100 C84 90, 88 108, 74 104 Z" fill="#c1121f"/>
+              </svg>
+            </div>
+            <span class="gift-label">Flower</span>
+          </button>
+
+          <!-- 3. Cake -->
+          <button class="gift-item" type="button" data-goto="scene-cake">
+            <div class="gift-icon-wrap">
+              <svg viewBox="0 0 150 120" class="gift-svg" aria-hidden="true">
+                <!-- Sponge + cream layers -->
+                <polygon points="22,58 128,44 128,96 22,102" fill="#f7d6bf" stroke="#e4b393" stroke-width="1.5"/>
+                <polygon points="22,74 128,62 128,72 22,82" fill="#fff8f6"/>
+                <polygon points="22,82 128,72 128,77 22,87" fill="#f28482"/>
+                <!-- Frosting top -->
+                <polygon points="22,58 76,30 128,44 22,58" fill="#fffdfc"/>
+                <path d="M22 58 Q36 72 48 56 Q62 72 76 54 Q92 70 106 50 Q118 64 128 44 L128 50 L22 64 Z" fill="#fffdfc"/>
+                <!-- Strawberries on top -->
+                <circle cx="66" cy="40" r="8" fill="#d90429"/>
+                <circle cx="84" cy="36" r="7.5" fill="#e63946"/>
+                <path d="M62 34 L70 34 L66 30 Z" fill="#2d6a4f"/>
+                <path d="M80 30 L88 30 L84 26 Z" fill="#2d6a4f"/>
+              </svg>
+            </div>
+            <span class="gift-label">Cake</span>
+          </button>
+        </div>
+
+        <button class="text-link-btn" type="button" data-goto="scene-envelope">↺ Replay from envelope</button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCENE 4: MESSAGE -> COLLAGE + OPEN LETTER (00:06-00:12)
+         ======================================================= -->
+    <section id="scene-message" class="scene scene--crimson" aria-label="Birthday love letter and polaroids">
+      <!-- State A: Polaroid Collage + Tilted Envelope -->
+      <div id="msg-collage-view" class="msg-collage-view">
+        <div class="collage-polaroids">
+          <figure class="polaroid p1" data-photo="./photos/photo-1.jpg" data-caption="Radiant in green">
+            <img src="./photos/photo-1.jpg" alt="Shristi in lime green kurta" />
+          </figure>
+          <figure class="polaroid p2" data-photo="./photos/photo-2.jpg" data-caption="My favorite smile">
+            <img src="./photos/photo-2.jpg" alt="Shristi wearing marigold garland" />
+          </figure>
+          <figure class="polaroid p3" data-photo="./photos/photo-3.jpg" data-caption="Sunshine &amp; grace">
+            <img src="./photos/photo-3.jpg" alt="Shristi outdoors in white skirt" />
+          </figure>
+          <figure class="polaroid p4" data-photo="./photos/photo-4.jpg" data-caption="Effortlessly you">
+            <img src="./photos/photo-4.jpg" alt="Shristi in emerald wrap cardigan" />
+          </figure>
+          <figure class="polaroid p5" data-photo="./photos/photo-5.jpg" data-caption="Forever You ♥">
+            <img src="./photos/photo-5.jpg" alt="Us sitting together" />
+          </figure>
+        </div>
+
+        <button id="open-letter-btn" class="lace-envelope-btn" type="button">
+          <div class="lace-card-peek">
+            <span class="lace-peek-tag">Click to open</span>
+            <p class="lace-peek-preview">Happy Birthday, Shristi! Wishing you a day filled with laughter, warm memories, and everything your heart wishes for…</p>
+          </div>
+          <div class="lace-envelope-pocket">
+            <span class="lace-wax">♥</span>
+          </div>
+        </button>
+
+        <button class="back-pill back-pill--floating" type="button" data-goto="scene-hub">Click here to go back</button>
+      </div>
+
+      <!-- State B: Full Handwritten Letter + Vertical Photo Strip (00:10-00:12) -->
+      <div id="msg-letter-view" class="msg-letter-view" hidden>
+        <div class="letter-layout">
+          <article class="scrapbook-letter">
+            <div class="letter-header-row">
+              <span class="letter-to">Dearest Shristi,</span>
+              <span class="letter-date-badge">Forever You</span>
+            </div>
+
+            <p>
+              Happy Birthday! Wishing you a day filled with laughter, warm memories, and all the little things that make you genuinely happy. You deserve to feel appreciated and celebrated — not just today, but every single day.
+            </p>
+            <p>
+              From the very first moment our paths crossed to every chapter we have lived since, growing beside you has been the greatest gift of my life. Thank you for every smile, every quiet conversation, and for being my favorite person in every season.
+            </p>
+            <p>
+              As you step into another wonderful year, I hope you keep glowing into everything you dream of. Here is to more adventures, more late laughs, and a lifetime more of us. Happy Birthday, my love!
+            </p>
+
+            <div class="letter-signature-row">
+              <span>Forever yours ♥</span>
+            </div>
+          </article>
+
+          <aside class="photo-strip-wrap" aria-label="Our photo strip">
+            <div class="photo-strip">
+              <button class="strip-frame" type="button" data-photo="./photos/photo-1.jpg" data-caption="Golden hour glow">
+                <img src="./photos/photo-1.jpg" alt="Shristi photo 1" />
+              </button>
+              <button class="strip-frame" type="button" data-photo="./photos/photo-2.jpg" data-caption="Marigolds &amp; that smile">
+                <img src="./photos/photo-2.jpg" alt="Shristi photo 2" />
+              </button>
+              <button class="strip-frame" type="button" data-photo="./photos/photo-3.jpg" data-caption="Always breathtaking">
+                <img src="./photos/photo-3.jpg" alt="Shristi photo 3" />
+              </button>
+              <button class="strip-frame" type="button" data-photo="./photos/photo-4.jpg" data-caption="Favorite person">
+                <img src="./photos/photo-4.jpg" alt="Shristi photo 4" />
+              </button>
+              <button class="strip-frame" type="button" data-photo="./photos/photo-5.jpg" data-caption="Forever You ♥">
+                <img src="./photos/photo-5.jpg" alt="Couple photo 5" />
+              </button>
+            </div>
+            <div class="strip-doodle" aria-hidden="true">♡ ✨ ♡</div>
+          </aside>
+        </div>
+
+        <div class="scene-footer-actions">
+          <button id="fold-msg-btn" class="back-pill back-pill--ghost" type="button">Back to polaroids</button>
+          <button class="back-pill" type="button" data-goto="scene-hub">Click here</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCENE 5: FLOWER BOUQUET & 6 NOTES (00:15-00:18 in video)
+         ======================================================= -->
+    <section id="scene-flower" class="scene scene--crimson" aria-label="Bouquet of flowers and notes">
+      <div class="flower-stage">
+        <div class="flower-notes-col flower-notes-col--left">
+          <div class="note-card">Forever you — and somehow you still give me butterflies every single day.</div>
+          <div class="note-card">You are kind in ways that truly matter — gentle, thoughtful, and deeply loving.</div>
+          <div class="note-card">You are strong, even when days get heavy, and I am endlessly proud of you.</div>
+        </div>
+
+        <div class="bouquet-center">
+          <svg viewBox="0 0 220 290" class="bouquet-svg" aria-hidden="true">
+            <!-- Stems & leaves -->
+            <path d="M110 130 L110 262" stroke="#2b5d34" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="64" cy="116" rx="18" ry="34" transform="rotate(-35 64 116)" fill="#2d6a4f"/>
+            <ellipse cx="156" cy="116" rx="18" ry="34" transform="rotate(35 156 116)" fill="#2d6a4f"/>
+            <ellipse cx="110" cy="70" rx="18" ry="36" fill="#40916c"/>
+
+            <!-- Roses & Sunflowers -->
+            <g transform="translate(110 78)">
+              <g fill="#f4a261">
+                <ellipse cx="0" cy="-26" rx="7" ry="15"/><ellipse cx="0" cy="26" rx="7" ry="15"/>
+                <ellipse cx="-26" cy="0" rx="15" ry="7"/><ellipse cx="26" cy="0" rx="15" ry="7"/>
+                <ellipse cx="-18" cy="-18" rx="7" ry="15" transform="rotate(-45 -18 -18)"/>
+                <ellipse cx="18" cy="-18" rx="7" ry="15" transform="rotate(45 18 -18)"/>
+                <ellipse cx="-18" cy="18" rx="7" ry="15" transform="rotate(45 -18 18)"/>
+                <ellipse cx="18" cy="18" rx="7" ry="15" transform="rotate(-45 18 18)"/>
+              </g>
+              <circle cx="0" cy="0" r="14" fill="#5c3317"/>
+              <circle cx="-4" cy="-3" r="2" fill="#8b5a2b"/>
+              <circle cx="4" cy="3" r="2" fill="#8b5a2b"/>
+            </g>
+
+            <g transform="translate(74 110)">
+              <g fill="#fbbf24">
+                <ellipse cx="0" cy="-22" rx="6" ry="13"/><ellipse cx="0" cy="22" rx="6" ry="13"/>
+                <ellipse cx="-22" cy="0" rx="13" ry="6"/><ellipse cx="22" cy="0" rx="13" ry="6"/>
+                <ellipse cx="-15" cy="-15" rx="6" ry="13" transform="rotate(-45 -15 -15)"/>
+                <ellipse cx="15" cy="-15" rx="6" ry="13" transform="rotate(45 15 -15)"/>
+                <ellipse cx="-15" cy="15" rx="6" ry="13" transform="rotate(45 -15 15)"/>
+                <ellipse cx="15" cy="15" rx="6" ry="13" transform="rotate(-45 15 15)"/>
+              </g>
+              <circle cx="0" cy="0" r="11" fill="#4a2511"/>
+            </g>
+
+            <g transform="translate(146 112)">
+              <g fill="#f59e0b">
+                <ellipse cx="0" cy="-22" rx="6" ry="13"/><ellipse cx="0" cy="22" rx="6" ry="13"/>
+                <ellipse cx="-22" cy="0" rx="13" ry="6"/><ellipse cx="22" cy="0" rx="13" ry="6"/>
+                <ellipse cx="-15" cy="-15" rx="6" ry="13" transform="rotate(-45 -15 -15)"/>
+                <ellipse cx="15" cy="-15" rx="6" ry="13" transform="rotate(45 15 -15)"/>
+                <ellipse cx="-15" cy="15" rx="6" ry="13" transform="rotate(45 -15 15)"/>
+                <ellipse cx="15" cy="15" rx="6" ry="13" transform="rotate(-45 15 15)"/>
+              </g>
+              <circle cx="0" cy="0" r="11" fill="#4a2511"/>
+            </g>
+
+            <circle cx="110" cy="126" r="19" fill="#e63946"/>
+            <circle cx="110" cy="126" r="12" fill="#ff4d6d"/>
+            <circle cx="110" cy="126" r="5" fill="#ffb3c1"/>
+
+            <!-- Kraft paper wrap -->
+            <polygon points="46,138 174,138 134,268 86,268" fill="#f3d9b8" stroke="#e2be91" stroke-width="2"/>
+            <polygon points="46,138 110,168 174,138 110,152" fill="#e8c499"/>
+            <!-- White satin bow -->
+            <rect x="92" y="196" width="36" height="9" rx="4" fill="#ffffff"/>
+            <path d="M110 200 C86 184, 78 216, 102 206 Z" fill="#fff7f5"/>
+            <path d="M110 200 C134 184, 142 216, 118 206 Z" fill="#fff7f5"/>
+            <path d="M104 205 L92 246 M116 205 L128 246" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <p class="bouquet-caption">Sunflower &amp; Roses</p>
+          <span class="bouquet-sub">Every bloom is for you, Shristi</span>
+        </div>
+
+        <div class="flower-notes-col flower-notes-col--right">
+          <div class="note-card">You are capable of achieving every big dream your heart reaches for.</div>
+          <div class="note-card">You are unique, radiant, and irreplaceable — my best friend and my home.</div>
+          <div class="note-card">Every chapter we write together is my favorite love story.</div>
+        </div>
+      </div>
+
+      <div class="scene-footer-actions">
+        <button class="back-pill" type="button" data-goto="scene-hub">Click here</button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCENE 6: CAKE -> GINGHAM SCRAPBOOK + SCRATCH LAST PHOTO
+                  + SPINNING VINYL (00:21-00:25 in video)
+         ======================================================= -->
+    <section id="scene-cake" class="scene scene--crimson" aria-label="Memory scrapbook and scratch reveal">
+      <div class="scrapbook-board">
+        <!-- Retro digital camera displaying Photo 1 -->
+        <button class="camera-widget" type="button" data-photo="./photos/photo-1.jpg" data-caption="Glowing in sunlight">
+          <div class="camera-top-bar">
+            <span class="camera-flash"></span>
+            <span class="camera-shutter"></span>
+          </div>
+          <div class="camera-screen">
+            <img src="./photos/photo-1.jpg" alt="Shristi in green outfit" />
+          </div>
+          <span class="camera-label">MEMORY CAM • 01</span>
+        </button>
+
+        <!-- Gingham Scrapbook Mat with Centerpiece Scratch-to-Reveal Photo 6 -->
+        <div class="gingham-mat">
+          <div class="gingham-header">
+            <span class="gingham-tag">♥ Our Memory Board ♥</span>
+            <p class="gingham-instruction">Scratch the golden foil to reveal our secret memory</p>
+          </div>
+
+          <div class="scratch-card-frame">
+            <!-- Photo 6 underneath the scratch canvas -->
+            <img id="scratch-under-img" class="scratch-under-img" src="./photos/photo-6.jpg" alt="Forever You" />
+
+            <div id="scratch-badge" class="scratch-badge">
+              <span>Forever You ♥</span>
+            </div>
+
+            <!-- Interactive Scratch Canvas -->
+            <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Scratch off to reveal our photo"></canvas>
+
+            <div id="scratch-prompt" class="scratch-prompt" aria-hidden="true">
+              <span class="scratch-sparkle">✨</span>
+              <strong>Scratch to reveal</strong>
+              <small>Rub with finger or mouse</small>
+            </div>
+          </div>
+
+          <div class="scratch-controls">
+            <button id="scratch-reveal-all" class="scratch-mini-btn" type="button">Reveal all</button>
+            <button id="scratch-reset" class="scratch-mini-btn" type="button" hidden>Scratch again</button>
+          </div>
+        </div>
+
+        <!-- Right side filmstrip showing Photos 2, 3, 4, 5 -->
+        <div class="scrapbook-strip" aria-label="Photo memories strip">
+          <button class="scrap-thumb" type="button" data-photo="./photos/photo-2.jpg" data-caption="Festive &amp; radiant">
+            <img src="./photos/photo-2.jpg" alt="Shristi photo 2" />
+          </button>
+          <button class="scrap-thumb" type="button" data-photo="./photos/photo-3.jpg" data-caption="Pretty in black &amp; white">
+            <img src="./photos/photo-3.jpg" alt="Shristi photo 3" />
+          </button>
+          <button class="scrap-thumb" type="button" data-photo="./photos/photo-4.jpg" data-caption="Emerald &amp; effortless">
+            <img src="./photos/photo-4.jpg" alt="Shristi photo 4" />
+          </button>
+          <button class="scrap-thumb" type="button" data-photo="./photos/photo-5.jpg" data-caption="Side by side ♥">
+            <img src="./photos/photo-5.jpg" alt="Couple photo 5" />
+          </button>
+        </div>
+
+        <!-- Spinning Vinyl Disc CTA ("Click to play") -->
+        <button id="open-music-vinyl" class="vinyl-cta" type="button" aria-label="Open music vinyl player">
+          <div class="vinyl-disc vinyl-disc--sm">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">
+              <span>Click to play</span>
+            </div>
+            <div class="vinyl-spindle"></div>
+          </div>
+        </button>
+      </div>
+
+      <div class="scene-footer-actions">
+        <button class="back-pill" type="button" data-goto="scene-hub">Click here</button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCENE 7: VINYL MUSIC PLAYER PAGE (00:27-00:29 in video)
+         ======================================================= -->
+    <section id="scene-music" class="scene scene--crimson" aria-label="Our song">
+      <div class="music-doodles" aria-hidden="true">♪ &nbsp; ♫ &nbsp; ♪</div>
+
+      <div class="music-stage">
+        <div id="big-vinyl" class="vinyl-disc vinyl-disc--lg">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label vinyl-label--lg">
+            <span>Timi Nai Hau</span>
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+
+        <div class="music-panel">
+          <h2 class="script-heading script-heading--white music-heading">This song reminds me of you</h2>
+
+          <div class="song-card">
+            <div class="song-thumb-wrap">
+              <img src="./photos/photo-6.jpg" alt="Our couple photo" />
+              <span class="song-badge">Playing Now</span>
+            </div>
+
+            <div class="song-details">
+              <h3 class="song-title">Timi Nai Hau</h3>
+              <p class="song-artist">Sabin Rai • Dedicated to Shristi</p>
+
+              <div class="song-progress-wrap">
+                <input id="song-seek" class="song-seek" type="range" min="0" max="100" value="0" aria-label="Song progress" />
+                <div class="song-times">
+                  <span id="time-current">0:00</span>
+                  <span id="time-duration">0:00</span>
+                </div>
+              </div>
+
+              <div class="song-actions">
+                <button id="big-play-btn" class="song-play-btn" type="button">
+                  <span id="big-play-label">Pause Song</span>
+                </button>
+                <label class="song-upload-btn">
+                  <span>Change MP3</span>
+                  <input id="mp3-input-secondary" type="file" accept="audio/*,.mp3" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene-footer-actions">
+        <button class="back-pill back-pill--ghost" type="button" data-goto="scene-cake">Back to scrapbook</button>
+        <button class="back-pill" type="button" data-goto="scene-hub">Click here</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-modal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-caption" hidden>
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close photo">✕</button>
+      <img id="modal-img" src="" alt="" />
+      <p id="modal-caption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
