@@ -215,6 +215,28 @@
             </div>
             <span class="gift-label">Cake</span>
           </button>
+
+          <!-- 4. Big Animated Bouquet -->
+          <button class="gift-item" type="button" data-goto="scene-bouquet">
+            <div class="gift-icon-wrap">
+              <svg viewBox="0 0 150 150" class="gift-svg" aria-hidden="true">
+                <ellipse cx="46" cy="52" rx="14" ry="26" transform="rotate(-32 46 52)" fill="#2d6a4f"/>
+                <ellipse cx="104" cy="52" rx="14" ry="26" transform="rotate(32 104 52)" fill="#2d6a4f"/>
+                <ellipse cx="75" cy="36" rx="16" ry="28" fill="#40916c"/>
+                <circle cx="75" cy="40" r="20" fill="#fbbf24"/>
+                <circle cx="75" cy="40" r="9" fill="#5c3317"/>
+                <circle cx="48" cy="58" r="16" fill="#e63946"/>
+                <circle cx="48" cy="58" r="6" fill="#ffb3c1"/>
+                <circle cx="102" cy="58" r="16" fill="#ff758f"/>
+                <circle cx="102" cy="58" r="6" fill="#ffe5ec"/>
+                <circle cx="75" cy="68" r="17" fill="#d90429"/>
+                <circle cx="75" cy="68" r="6" fill="#ffccd5"/>
+                <polygon points="36,72 114,72 75,138" fill="#f3d9b8" stroke="#e2be91" stroke-width="2"/>
+                <rect x="63" y="102" width="24" height="7" rx="3.5" fill="#ffffff"/>
+              </svg>
+            </div>
+            <span class="gift-label">Big Bouquet</span>
+          </button>
         </div>
 
         <button class="text-link-btn" type="button" data-goto="scene-envelope">↺ Replay from envelope</button>
@@ -394,7 +416,192 @@
       </div>
 
       <div class="scene-footer-actions">
-        <button class="back-pill" type="button" data-goto="scene-hub">Click here</button>
+        <button class="back-pill" type="button" data-goto="scene-bouquet">🌸 Open Big Animated Bouquet</button>
+        <button class="back-pill back-pill--ghost" type="button" data-goto="scene-hub">Click here</button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCENE 5B: BIG ANIMATED BOUQUET ONLY (TOUCH -> FALLING FLOWERS)
+         ======================================================= -->
+    <section id="scene-bouquet" class="scene scene--crimson scene--bouquet" aria-label="Big animated bouquet">
+      <canvas id="bouquet-canvas" class="bouquet-canvas" aria-hidden="true"></canvas>
+
+      <div id="bouquet-stage" class="big-bouquet-stage">
+        <div class="big-bouquet-glow" aria-hidden="true"></div>
+
+        <button id="big-bouquet-btn" class="big-bouquet-btn" type="button" aria-label="Touch the bouquet to make flowers fall">
+          <svg viewBox="0 0 360 440" class="big-bouquet-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="roseCrimson" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ff6b81"/>
+                <stop offset="55%" stop-color="#e11d48"/>
+                <stop offset="100%" stop-color="#881337"/>
+              </radialGradient>
+              <radialGradient id="roseBlush" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ffe4ea"/>
+                <stop offset="60%" stop-color="#ff8fa3"/>
+                <stop offset="100%" stop-color="#e11d48"/>
+              </radialGradient>
+              <radialGradient id="sunCenter" cx="40%" cy="38%" r="65%">
+                <stop offset="0%" stop-color="#7c3f16"/>
+                <stop offset="70%" stop-color="#451a03"/>
+                <stop offset="100%" stop-color="#270e02"/>
+              </radialGradient>
+              <linearGradient id="kraftPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fae8d4"/>
+                <stop offset="55%" stop-color="#eed0af"/>
+                <stop offset="100%" stop-color="#dcb284"/>
+              </linearGradient>
+              <linearGradient id="kraftFold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff8f0"/>
+                <stop offset="100%" stop-color="#e4be93"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Back Greenery & Eucalyptus Leaves -->
+            <g class="bq-leaf bq-leaf--l1">
+              <ellipse cx="96" cy="148" rx="26" ry="56" transform="rotate(-38 96 148)" fill="#1b4332"/>
+              <ellipse cx="76" cy="182" rx="22" ry="44" transform="rotate(-52 76 182)" fill="#2d6a4f"/>
+            </g>
+            <g class="bq-leaf bq-leaf--r1">
+              <ellipse cx="264" cy="148" rx="26" ry="56" transform="rotate(38 264 148)" fill="#1b4332"/>
+              <ellipse cx="284" cy="182" rx="22" ry="44" transform="rotate(52 284 182)" fill="#2d6a4f"/>
+            </g>
+            <g class="bq-leaf bq-leaf--top">
+              <ellipse cx="180" cy="86" rx="24" ry="56" fill="#2d6a4f"/>
+              <ellipse cx="140" cy="96" rx="20" ry="48" transform="rotate(-22 140 96)" fill="#40916c"/>
+              <ellipse cx="220" cy="96" rx="20" ry="48" transform="rotate(22 220 96)" fill="#40916c"/>
+            </g>
+
+            <!-- Tissue Paper Ruffles Behind Blooms -->
+            <path d="M74 206 Q116 140 180 156 Q244 140 286 206 L252 246 L108 246 Z" fill="#fff7f5" opacity="0.92"/>
+            <path d="M88 214 Q142 158 180 174 Q218 158 272 214" fill="none" stroke="#f7d1d8" stroke-width="3"/>
+
+            <!-- Baby's Breath Sprigs -->
+            <g class="bq-sparkle" fill="#fff8fa">
+              <circle cx="96" cy="116" r="5"/><circle cx="86" cy="128" r="4"/><circle cx="106" cy="128" r="4"/>
+              <circle cx="264" cy="116" r="5"/><circle cx="274" cy="128" r="4"/><circle cx="254" cy="128" r="4"/>
+              <circle cx="152" cy="78" r="4.5"/><circle cx="208" cy="78" r="4.5"/>
+              <circle cx="122" cy="192" r="4.5"/><circle cx="238" cy="192" r="4.5"/>
+            </g>
+
+            <!-- Top Center Giant Sunflower -->
+            <g class="bq-bloom bq-bloom--1" transform="translate(180 118)">
+              <g fill="#fbbf24">
+                <ellipse cx="0" cy="-38" rx="9" ry="22"/><ellipse cx="0" cy="38" rx="9" ry="22"/>
+                <ellipse cx="-38" cy="0" rx="22" ry="9"/><ellipse cx="38" cy="0" rx="22" ry="9"/>
+                <ellipse cx="-27" cy="-27" rx="9" ry="22" transform="rotate(-45 -27 -27)"/>
+                <ellipse cx="27" cy="-27" rx="9" ry="22" transform="rotate(45 27 -27)"/>
+                <ellipse cx="-27" cy="27" rx="9" ry="22" transform="rotate(45 -27 27)"/>
+                <ellipse cx="27" cy="27" rx="9" ry="22" transform="rotate(-45 27 27)"/>
+              </g>
+              <g fill="#f59e0b" transform="rotate(22.5)">
+                <ellipse cx="0" cy="-35" rx="8" ry="20"/><ellipse cx="0" cy="35" rx="8" ry="20"/>
+                <ellipse cx="-35" cy="0" rx="20" ry="8"/><ellipse cx="35" cy="0" rx="20" ry="8"/>
+                <ellipse cx="-24" cy="-24" rx="8" ry="20" transform="rotate(-45 -24 -24)"/>
+                <ellipse cx="24" cy="-24" rx="8" ry="20" transform="rotate(45 24 -24)"/>
+                <ellipse cx="-24" cy="24" rx="8" ry="20" transform="rotate(45 -24 24)"/>
+                <ellipse cx="24" cy="24" rx="8" ry="20" transform="rotate(-45 24 24)"/>
+              </g>
+              <circle cx="0" cy="0" r="22" fill="url(#sunCenter)"/>
+              <circle cx="-7" cy="-6" r="2.5" fill="#92400e"/><circle cx="6" cy="-5" r="2" fill="#92400e"/>
+              <circle cx="0" cy="7" r="2.5" fill="#92400e"/><circle cx="-8" cy="5" r="2" fill="#92400e"/>
+            </g>
+
+            <!-- Left Sunflower -->
+            <g class="bq-bloom bq-bloom--2" transform="translate(114 156)">
+              <g fill="#fcd34d">
+                <ellipse cx="0" cy="-30" rx="8" ry="18"/><ellipse cx="0" cy="30" rx="8" ry="18"/>
+                <ellipse cx="-30" cy="0" rx="18" ry="8"/><ellipse cx="30" cy="0" rx="18" ry="8"/>
+                <ellipse cx="-21" cy="-21" rx="8" ry="18" transform="rotate(-45 -21 -21)"/>
+                <ellipse cx="21" cy="-21" rx="8" ry="18" transform="rotate(45 21 -21)"/>
+                <ellipse cx="-21" cy="21" rx="8" ry="18" transform="rotate(45 -21 21)"/>
+                <ellipse cx="21" cy="21" rx="8" ry="18" transform="rotate(-45 21 21)"/>
+              </g>
+              <circle cx="0" cy="0" r="16" fill="url(#sunCenter)"/>
+            </g>
+
+            <!-- Right Sunflower -->
+            <g class="bq-bloom bq-bloom--3" transform="translate(246 156)">
+              <g fill="#fbbf24">
+                <ellipse cx="0" cy="-30" rx="8" ry="18"/><ellipse cx="0" cy="30" rx="8" ry="18"/>
+                <ellipse cx="-30" cy="0" rx="18" ry="8"/><ellipse cx="30" cy="0" rx="18" ry="8"/>
+                <ellipse cx="-21" cy="-21" rx="8" ry="18" transform="rotate(-45 -21 -21)"/>
+                <ellipse cx="21" cy="-21" rx="8" ry="18" transform="rotate(45 21 -21)"/>
+                <ellipse cx="-21" cy="21" rx="8" ry="18" transform="rotate(45 -21 21)"/>
+                <ellipse cx="21" cy="21" rx="8" ry="18" transform="rotate(-45 21 21)"/>
+              </g>
+              <circle cx="0" cy="0" r="16" fill="url(#sunCenter)"/>
+            </g>
+
+            <!-- Blush Peony Left-Center -->
+            <g class="bq-bloom bq-bloom--4" transform="translate(138 192)">
+              <circle cx="0" cy="0" r="28" fill="url(#roseBlush)"/>
+              <circle cx="-8" cy="-4" r="16" fill="#ffb3c1" opacity="0.85"/>
+              <circle cx="8" cy="-4" r="16" fill="#ffccd5" opacity="0.85"/>
+              <circle cx="0" cy="6" r="15" fill="#ff8fa3" opacity="0.9"/>
+              <path d="M-9 -2 Q0 -12 9 -2 Q4 9 -6 5" fill="none" stroke="#fff0f3" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Blush Peony Right-Center -->
+            <g class="bq-bloom bq-bloom--5" transform="translate(222 192)">
+              <circle cx="0" cy="0" r="28" fill="url(#roseBlush)"/>
+              <circle cx="-8" cy="-4" r="16" fill="#ffccd5" opacity="0.85"/>
+              <circle cx="8" cy="-4" r="16" fill="#ffb3c1" opacity="0.85"/>
+              <circle cx="0" cy="6" r="15" fill="#ff8fa3" opacity="0.9"/>
+              <path d="M-9 -2 Q0 -12 9 -2 Q4 9 -6 5" fill="none" stroke="#fff0f3" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Centerpiece Crimson Rose -->
+            <g class="bq-bloom bq-bloom--6" transform="translate(180 176)">
+              <circle cx="0" cy="0" r="32" fill="url(#roseCrimson)"/>
+              <circle cx="-10" cy="-6" r="18" fill="#f43f5e" opacity="0.72"/>
+              <circle cx="10" cy="-5" r="18" fill="#e11d48" opacity="0.8"/>
+              <circle cx="0" cy="8" r="17" fill="#be123c" opacity="0.85"/>
+              <path d="M-12 -3 C-6 -15, 12 -15, 13 -1 C14 10, -4 14, -9 4 C-11 -1, -2 -7, 4 -3" fill="none" stroke="#fecdd3" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- Lower Side Crimson Roses -->
+            <g class="bq-bloom bq-bloom--2" transform="translate(106 208)">
+              <circle cx="0" cy="0" r="22" fill="url(#roseCrimson)"/>
+              <path d="M-7 -2 Q0 -10 8 -2 Q3 7 -5 4" fill="none" stroke="#fecdd3" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g class="bq-bloom bq-bloom--3" transform="translate(254 208)">
+              <circle cx="0" cy="0" r="22" fill="url(#roseCrimson)"/>
+              <path d="M-7 -2 Q0 -10 8 -2 Q3 7 -5 4" fill="none" stroke="#fecdd3" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Kraft Paper Cone Wrap -->
+            <polygon points="72,216 288,216 218,412 142,412" fill="url(#kraftPaper)" stroke="#d9aa78" stroke-width="2.5"/>
+            <polygon points="72,216 180,276 288,216 254,234 180,256 106,234" fill="url(#kraftFold)"/>
+            <path d="M108 236 L180 398 L252 236" fill="none" stroke="rgba(160, 102, 50, 0.25)" stroke-width="2"/>
+
+            <!-- Satin Ribbon & Flowing Bow -->
+            <g class="bq-ribbon">
+              <rect x="148" y="302" width="64" height="14" rx="7" fill="#ffffff" stroke="#f5d0d8" stroke-width="1.5"/>
+              <path d="M180 309 C136 282, 120 338, 166 318 Z" fill="#fff7f9" stroke="#f3c4ce" stroke-width="1.5"/>
+              <path d="M180 309 C224 282, 240 338, 194 318 Z" fill="#fff7f9" stroke="#f3c4ce" stroke-width="1.5"/>
+              <circle cx="180" cy="309" r="9" fill="#e11d48"/>
+              <path d="M172 316 Q158 358 142 396" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+              <path d="M188 316 Q202 358 218 396" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+            </g>
+
+            <!-- Twinkling Golden Sparkles -->
+            <g class="bq-sparkle-star" fill="#fde68a">
+              <path d="M68 118 L71 126 L79 129 L71 132 L68 140 L65 132 L57 129 L65 126 Z"/>
+              <path d="M292 104 L295 112 L303 115 L295 118 L292 126 L289 118 L281 115 L289 112 Z"/>
+              <path d="M180 42 L183 50 L191 53 L183 56 L180 64 L177 56 L169 53 L177 50 Z"/>
+            </g>
+          </svg>
+        </button>
+
+        <p class="big-bouquet-hint">Tap or touch the bouquet to shower flowers 🌸</p>
+
+        <div class="scene-footer-actions">
+          <button id="shower-flowers-btn" class="back-pill" type="button">🌸 Shower Flowers</button>
+          <button class="back-pill back-pill--ghost" type="button" data-goto="scene-hub">Click here</button>
+        </div>
       </div>
     </section>
 

@@ -496,6 +496,225 @@
   })();
 
   /* =========================================================
+   * 3B. Big Animated Bouquet Page (Touch -> Falling Flowers)
+   * ========================================================= */
+  const bigBouquet = (() => {
+    const canvas = document.getElementById("bouquet-canvas");
+    const bouquetBtn = document.getElementById("big-bouquet-btn");
+    const showerBtn = document.getElementById("shower-flowers-btn");
+    const stage = document.getElementById("bouquet-stage");
+
+    if (!canvas || !bouquetBtn) return { setActive: () => {} };
+
+    const ctx = canvas.getContext("2d");
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let flowers = [];
+    let rafId = null;
+    let active = false;
+    let ambientTimer = null;
+
+    const petalColors = ["#ff4d6d", "#ff8fa3", "#ffb3c1", "#ffe5ec", "#fbbf24", "#e11d48"];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    function spawnFlower(x, y, bursty = false) {
+      const types = ["blossom", "blossom", "petal", "petal", "sunpetal"];
+      const kind = types[Math.floor(Math.random() * types.length)];
+      const color =
+        kind === "sunpetal"
+          ? "#fbbf24"
+          : petalColors[Math.floor(Math.random() * petalColors.length)];
+
+      flowers.push({
+        kind,
+        x,
+        y,
+        vx: bursty ? (Math.random() - 0.5) * 5.2 : (Math.random() - 0.5) * 0.9,
+        vy: bursty ? -1.5 - Math.random() * 2.8 : 1.1 + Math.random() * 1.4,
+        gravity: bursty ? 0.055 : 0.012,
+        maxVy: 2.3 + Math.random() * 1.6,
+        size: kind === "blossom" ? 9 + Math.random() * 8 : 7 + Math.random() * 6,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.07,
+        swayPhase: Math.random() * Math.PI * 2,
+        swayAmp: 0.45 + Math.random() * 0.75,
+        flipPhase: Math.random() * Math.PI * 2,
+        color,
+        alpha: 0.96
+      });
+    }
+
+    function shower(originX, originY, count = 38) {
+      const rect = bouquetBtn.getBoundingClientRect();
+      const bx = rect.width ? rect.left + rect.width / 2 : w / 2;
+      const by = rect.height ? rect.top + rect.height * 0.34 : h * 0.36;
+
+      for (let i = 0; i < count; i += 1) {
+        const fromTouch = originX != null && i < Math.floor(count * 0.45);
+        const sx = fromTouch
+          ? originX + (Math.random() - 0.5) * 56
+          : bx + (Math.random() - 0.5) * Math.min(260, w * 0.55);
+        const sy = fromTouch
+          ? originY + (Math.random() - 0.5) * 44
+          : by + (Math.random() - 0.5) * 90;
+        spawnFlower(sx, sy, true);
+      }
+
+      // Also drop a gentle curtain from top
+      for (let i = 0; i < 14; i += 1) {
+        spawnFlower(Math.random() * w, -18 - Math.random() * 60, false);
+      }
+
+      bouquetBtn.classList.remove("is-touched");
+      void bouquetBtn.offsetWidth;
+      bouquetBtn.classList.add("is-touched");
+
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function drawBlossom(p) {
+      const r = p.size;
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, 0.55 + Math.abs(Math.cos(p.flipPhase)) * 0.45);
+
+      ctx.fillStyle = p.color;
+      for (let i = 0; i < 5; i += 1) {
+        const a = (i * Math.PI * 2) / 5;
+        ctx.beginPath();
+        ctx.ellipse(
+          Math.cos(a) * r * 0.52,
+          Math.sin(a) * r * 0.52,
+          r * 0.46,
+          r * 0.28,
+          a,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+      ctx.fillStyle = "#fde68a";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPetal(p) {
+      const s = p.size;
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, 0.5 + Math.abs(Math.cos(p.flipPhase)) * 0.5);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.9, -s * 0.35, s * 0.75, s * 0.75, 0, s);
+      ctx.bezierCurveTo(-s * 0.75, s * 0.75, -s * 0.9, -s * 0.35, 0, -s);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = flowers.length - 1; i >= 0; i -= 1) {
+        const p = flowers[i];
+        p.swayPhase += 0.035;
+        p.flipPhase += 0.05;
+        p.rot += p.rotSpeed;
+
+        p.vx *= 0.985;
+        p.vy = Math.min(p.maxVy, p.vy + p.gravity);
+        p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
+        p.y += p.vy;
+
+        if (p.y > h * 0.84) {
+          p.alpha -= 0.018;
+        }
+
+        if (p.kind === "blossom") drawBlossom(p);
+        else drawPetal(p);
+
+        if (p.y > h + 40 || p.alpha <= 0) {
+          flowers.splice(i, 1);
+        }
+      }
+
+      if (flowers.length > 0) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function handleTouch(e) {
+      if (e.target.closest("[data-goto], #shower-flowers-btn")) return;
+      shower(e.clientX, e.clientY, 42);
+    }
+
+    bouquetBtn.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      shower(e.clientX, e.clientY, 48);
+    });
+
+    if (showerBtn) {
+      showerBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        shower(null, null, 56);
+      });
+    }
+
+    if (stage) {
+      stage.addEventListener("pointerdown", handleTouch);
+    }
+
+    return {
+      setActive: (isNowActive) => {
+        active = isNowActive;
+        if (ambientTimer) {
+          clearInterval(ambientTimer);
+          ambientTimer = null;
+        }
+        if (active) {
+          // Gentle opening shower on entry
+          setTimeout(() => {
+            if (active) shower(null, null, 34);
+          }, 180);
+          ambientTimer = setInterval(() => {
+            if (!active) return;
+            spawnFlower(Math.random() * w, -18, false);
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          }, 420);
+        } else {
+          flowers = [];
+          ctx.clearRect(0, 0, w, h);
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+      }
+    };
+  })();
+
+  /* =========================================================
    * 4. Scene Navigation & Interactive Flows
    * ========================================================= */
   function initScenes() {
@@ -522,6 +741,8 @@
       if (sceneId === "scene-cake") {
         requestAnimationFrame(() => scratchCard.initIfNeeded());
       }
+
+      bigBouquet.setActive(sceneId === "scene-bouquet");
     }
 
     // Scene 1: Click wax seal to open + start music directly
